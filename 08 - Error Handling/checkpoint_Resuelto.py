@@ -1,6 +1,12 @@
 # Importante: No modificar ni el nombre ni los argumetos que reciben las funciones, sólo deben escribir
 # código dentro de las funciones ya definidas.
 
+import sys
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+
+from shared.utils import factorial as _factorial, es_primo
+
 def Factorial(numero):
     '''
     Esta función devuelve el factorial del número pasado como parámetro.
@@ -12,15 +18,7 @@ def Factorial(numero):
         Factorial(-2) debe retornar nulo
     '''
     #Tu código aca:
-    if (type(numero) != int):
-        return None
-    if (numero < 1):
-        return None
-    factorial = 1
-    while(numero > 1):
-        factorial = factorial * numero
-        numero -= 1
-    return factorial
+    return _factorial(numero)
 
 def EsPrimo(valor):
     '''
@@ -34,12 +32,7 @@ def EsPrimo(valor):
         EsPrimo(8) debe retornar False
     '''
     #Tu código aca:
-    if (type(valor) != int):
-        return None
-    for i in range(2, (int(valor / 2) + 1)):
-        if valor % i == 0:
-            return False
-    return True
+    return es_primo(valor)
     
 def ClaseAnimal(especie, color):
     '''
