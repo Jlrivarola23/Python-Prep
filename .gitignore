@@ -5,3 +5,10 @@ package-lock.json
 _dist
 _cache
 /_src/localStyles
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment files
+.env
+.env.*

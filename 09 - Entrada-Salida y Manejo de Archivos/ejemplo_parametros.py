@@ -3,7 +3,11 @@ import sys
 # argumentos realemente
 if len(sys.argv) == 3:
     texto = sys.argv[1]
-    repeticiones = int(sys.argv[2])
+    try:
+        repeticiones = int(sys.argv[2])
+    except ValueError:
+        print("ERROR: El segundo argumento debe ser un número entero")
+        sys.exit(1)
     for r in range(repeticiones):
         print(texto)
 else:
