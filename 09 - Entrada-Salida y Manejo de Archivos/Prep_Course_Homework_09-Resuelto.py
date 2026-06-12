@@ -43,6 +43,7 @@ montañas = {'nombre':[  'Everest','K2','Kanchenjunga','Lhotse','Makalu',
 
 # %%
 import os
+import shutil
 archivo = open('clase09_ej3.csv', 'w')
 
 # %%
@@ -81,7 +82,7 @@ os.makedirs('clase09_montañas_altas')
 # 6) Copiar el archivo clase09_ej3.scv en la carpeta clase09_montañas_altas usando la sentencia **os.system**
 
 # %%
-os.system('copy clase09_ej3.csv clase09_montañas_altas')
+shutil.copy('clase09_ej3.csv', 'clase09_montañas_altas')
 
 # %% [markdown]
 # 7) Listar el contenido de la carpeta clase09_montañas_altas
