@@ -19,11 +19,9 @@ class Herramientas:
         parametros_esperados = ['celsius','kelvin','farenheit']
         lista_conversion = []
         if str(origen) not in parametros_esperados:
-            print('Los parametros esperados son:', parametros_esperados)
-            return lista_conversion
+            raise ValueError(f'Parámetro de Origen incorrecto: {origen}. Valores esperados: {parametros_esperados}')
         if str(destino) not in parametros_esperados:
-            print('Los parametros esperados son:', parametros_esperados)
-            return lista_conversion
+            raise ValueError(f'Parámetro de Destino incorrecto: {destino}. Valores esperados: {parametros_esperados}')
         for i in self.lista:
             lista_conversion.append(self.__conversion_grados(i, origen, destino))
         return lista_conversion
@@ -93,9 +91,9 @@ class Herramientas:
 
     def __factorial(self, numero):
         if(type(numero) != int):
-            return 'El numero debe ser un entero'
+            raise TypeError('El numero debe ser un entero')
         if(numero < 0):
-            return 'El numero debe ser pisitivo'
+            raise ValueError('El numero debe ser positivo')
         if (numero > 1):
             numero = numero * self.__factorial(numero - 1)
         return numero

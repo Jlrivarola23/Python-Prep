@@ -155,43 +155,39 @@ class Herramientas:
         return moda, maximo
 
     def conversion_grados(self, valor, origen, destino):
-        valor_destino = None
+        parametros_validos = ['celsius', 'farenheit', 'kelvin']
+        if origen not in parametros_validos:
+            raise ValueError(f'Parámetro de Origen incorrecto: {origen}. Valores esperados: {parametros_validos}')
+        if destino not in parametros_validos:
+            raise ValueError(f'Parámetro de Destino incorrecto: {destino}. Valores esperados: {parametros_validos}')
         if (origen == 'celsius'):
             if (destino == 'celsius'):
                 valor_destino = valor
             elif (destino == 'farenheit'):
                 valor_destino = (valor * 9 / 5) + 32
-            elif (destino == 'kelvin'):
-                valor_destino = valor + 273.15
             else:
-                print('Parámetro de Destino incorrecto')
+                valor_destino = valor + 273.15
         elif (origen == 'farenheit'):
             if (destino == 'celsius'):
                 valor_destino = (valor - 32) * 5 / 9
             elif (destino == 'farenheit'):
                 valor_destino = valor
-            elif (destino == 'kelvin'):
-                valor_destino = ((valor - 32) * 5 / 9) + 273.15
             else:
-                print('Parámetro de Destino incorrecto')
-        elif (origen == 'kelvin'):
+                valor_destino = ((valor - 32) * 5 / 9) + 273.15
+        else:
             if (destino == 'celsius'):
                 valor_destino = valor - 273.15
             elif (destino == 'farenheit'):
                 valor_destino = ((valor - 273.15) * 9 / 5) + 32
-            elif (destino == 'kelvin'):
-                valor_destino = valor
             else:
-                print('Parámetro de Destino incorrecto')
-        else:
-            print('Parámetro de Origen incorrecto')
+                valor_destino = valor
         return valor_destino
 
     def factorial(self, numero):
         if(type(numero) != int):
-            return 'El numero debe ser un entero'
+            raise TypeError('El numero debe ser un entero')
         if(numero < 0):
-            return 'El numero debe ser pisitivo'
+            raise ValueError('El numero debe ser positivo')
         if (numero > 1):
             numero = numero * self.factorial(numero - 1)
         return numero
@@ -238,6 +234,8 @@ h.factorial(6)
 
 class Herramientas:
     def __init__(self, lista_numeros):
+        if (type(lista_numeros) != list):
+            raise TypeError('Se esperaba una lista de números enteros')
         self.lista = lista_numeros
 
     def verifica_primo(self):
@@ -288,43 +286,39 @@ class Herramientas:
         return moda, maximo
 
     def __conversion_grados(self, valor, origen, destino):
-        valor_destino = None
+        parametros_validos = ['celsius', 'farenheit', 'kelvin']
+        if origen not in parametros_validos:
+            raise ValueError(f'Parámetro de Origen incorrecto: {origen}. Valores esperados: {parametros_validos}')
+        if destino not in parametros_validos:
+            raise ValueError(f'Parámetro de Destino incorrecto: {destino}. Valores esperados: {parametros_validos}')
         if (origen == 'celsius'):
             if (destino == 'celsius'):
                 valor_destino = valor
             elif (destino == 'farenheit'):
                 valor_destino = (valor * 9 / 5) + 32
-            elif (destino == 'kelvin'):
-                valor_destino = valor + 273.15
             else:
-                print('Parámetro de Destino incorrecto')
+                valor_destino = valor + 273.15
         elif (origen == 'farenheit'):
             if (destino == 'celsius'):
                 valor_destino = (valor - 32) * 5 / 9
             elif (destino == 'farenheit'):
                 valor_destino = valor
-            elif (destino == 'kelvin'):
-                valor_destino = ((valor - 32) * 5 / 9) + 273.15
             else:
-                print('Parámetro de Destino incorrecto')
-        elif (origen == 'kelvin'):
+                valor_destino = ((valor - 32) * 5 / 9) + 273.15
+        else:
             if (destino == 'celsius'):
                 valor_destino = valor - 273.15
             elif (destino == 'farenheit'):
                 valor_destino = ((valor - 273.15) * 9 / 5) + 32
-            elif (destino == 'kelvin'):
-                valor_destino = valor
             else:
-                print('Parámetro de Destino incorrecto')
-        else:
-            print('Parámetro de Origen incorrecto')
+                valor_destino = valor
         return valor_destino
 
     def __factorial(self, numero):
         if(type(numero) != int):
-            return 'El numero debe ser un entero'
+            raise TypeError('El numero debe ser un entero')
         if(numero < 0):
-            return 'El numero debe ser pisitivo'
+            raise ValueError('El numero debe ser positivo')
         if (numero > 1):
             numero = numero * self.__factorial(numero - 1)
         return numero
