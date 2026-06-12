@@ -43,27 +43,24 @@ montañas = {'nombre':[  'Everest','K2','Kanchenjunga','Lhotse','Makalu',
 
 # %%
 import os
-archivo = open('clase09_ej3.csv', 'w')
+with open('clase09_ej3.csv', 'w') as archivo:
 
-# %%
-for clave in montañas.keys():
-    if (clave == 'altura'):
-        archivo.write(clave+'\n')
-    else:
-        archivo.write(clave+',')
+    # %%
+    for clave in montañas.keys():
+        if (clave == 'altura'):
+            archivo.write(clave+'\n')
+        else:
+            archivo.write(clave+',')
 
-# %%
-ind = 0
-while (ind < 10):
-    archivo.write(montañas['nombre'][ind]+',')
-    archivo.write(str(montañas['orden'][ind])+',')
-    archivo.write(montañas['cordillera'][ind]+',')
-    archivo.write(montañas['pais'][ind]+',')
-    archivo.write(str(montañas['altura'][ind])+'\n')
-    ind += 1
-
-# %%
-archivo.close()
+    # %%
+    ind = 0
+    while (ind < 10):
+        archivo.write(montañas['nombre'][ind]+',')
+        archivo.write(str(montañas['orden'][ind])+',')
+        archivo.write(montañas['cordillera'][ind]+',')
+        archivo.write(montañas['pais'][ind]+',')
+        archivo.write(str(montañas['altura'][ind])+'\n')
+        ind += 1
 
 # %% [markdown]
 # 4) Mostrar el tamaño en MB del archivo generado en el punto 3
@@ -75,7 +72,7 @@ print('El archivo tiene un tamaño de', str(round(os.path.getsize('clase09_ej3.c
 # 5) Crear una carpeta llamada clase09_montañas_altas
 
 # %%
-os.makedirs('clase09_montañas_altas')
+os.makedirs('clase09_montañas_altas', exist_ok=True)
 
 # %% [markdown]
 # 6) Copiar el archivo clase09_ej3.scv en la carpeta clase09_montañas_altas usando la sentencia **os.system**

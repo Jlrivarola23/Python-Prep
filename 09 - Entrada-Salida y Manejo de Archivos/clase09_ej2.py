@@ -13,9 +13,8 @@ if len(sys.argv) == 2:
     humedad = input('Ingrese el porcentaje de humedad')
     linea = str(marca_de_tiempo) + ',' + temperatura + ',' + humedad + ',' + lluvia
 
-    logs_lluvia = open('clase09_ej2.csv', 'a')
-    logs_lluvia.write(linea+'\n')
-    logs_lluvia.close()
+    with open('clase09_ej2.csv', 'a') as logs_lluvia:
+        logs_lluvia.write(linea+'\n')
 
 else:
     print("ERROR: Introdujo una cantidad de argumentos distinta de tres (3)")

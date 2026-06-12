@@ -133,35 +133,32 @@ print('El valor modal es', moda, 'y se repite', repite, 'veces.')
 
 
 def conversion_grados(valor, origen, destino):
+    parametros_validos = ['celsius', 'farenheit', 'kelvin']
+    if origen not in parametros_validos:
+        raise ValueError(f'Parámetro de Origen incorrecto: {origen}. Valores esperados: {parametros_validos}')
+    if destino not in parametros_validos:
+        raise ValueError(f'Parámetro de Destino incorrecto: {destino}. Valores esperados: {parametros_validos}')
     if (origen == 'celsius'):
         if (destino == 'celsius'):
             valor_destino = valor
         elif (destino == 'farenheit'):
             valor_destino = (valor * 9 / 5) + 32
-        elif (destino == 'kelvin'):
-            valor_destino = valor + 273.15
         else:
-            print('Parámetro de Destino incorrecto')
+            valor_destino = valor + 273.15
     elif (origen == 'farenheit'):
         if (destino == 'celsius'):
             valor_destino = (valor - 32) * 5 / 9
         elif (destino == 'farenheit'):
             valor_destino = valor
-        elif (destino == 'kelvin'):
-            valor_destino = ((valor - 32) * 5 / 9) + 273.15
         else:
-            print('Parámetro de Destino incorrecto')
-    elif (origen == 'kelvin'):
+            valor_destino = ((valor - 32) * 5 / 9) + 273.15
+    else:
         if (destino == 'celsius'):
             valor_destino = valor - 273.15
         elif (destino == 'farenheit'):
             valor_destino = ((valor - 273.15) * 9 / 5) + 32
-        elif (destino == 'kelvin'):
-            valor_destino = valor
         else:
-            print('Parámetro de Destino incorrecto')
-    else:
-        print('Parámetro de Origen incorrecto')
+            valor_destino = valor
     return valor_destino
 
 
@@ -197,9 +194,9 @@ for i in range(0,3):
 
 def factorial(numero):
     if(type(numero) != int):
-        return 'El numero debe ser un entero'
+        raise TypeError('El numero debe ser un entero')
     if(numero < 0):
-        return 'El numero debe ser pisitivo'
+        raise ValueError('El numero debe ser positivo')
     if (numero > 1):
         numero = numero * factorial(numero - 1)
     return numero
